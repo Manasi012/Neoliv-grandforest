@@ -174,6 +174,45 @@ window.gfReplay = function (els, cls, inMargin) {
     if (savedPurpose) document.body.dataset.purpose = savedPurpose;
     $$('[data-purpose-link]').forEach(function (a) { a.addEventListener('click', function () { setPurpose(a.dataset.purposeLink); }); });
 
+    /* Location film: our cover image first; on click the video opens big in a pop-up (YouTube loads only then).
+       Closing (button, backdrop or Esc) removes the player, so the video stops. */
+    $$('.lfilm__cover[data-yt]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var lastFocus = document.activeElement;
+            var modal = document.createElement('div');
+            modal.className = 'lfilm-modal';
+            modal.setAttribute('role', 'dialog');
+            modal.setAttribute('aria-modal', 'true');
+            modal.setAttribute('aria-label', 'NeoLiv Grand Forest location film');
+            modal.innerHTML = '<button type="button" class="lfilm-modal__close" aria-label="Close video">&times;</button>' +
+                '<div class="lfilm-modal__box"></div>';
+            var f = document.createElement('iframe');
+            f.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+            f.title = 'NeoLiv Grand Forest location film';
+            f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+            f.referrerPolicy = 'strict-origin-when-cross-origin';
+            f.allowFullscreen = true;
+            modal.querySelector('.lfilm-modal__box').appendChild(f);
+            document.body.appendChild(modal);
+            document.body.style.overflow = 'hidden';
+            requestAnimationFrame(function () { modal.classList.add('open'); });
+            var closeBtn = modal.querySelector('.lfilm-modal__close');
+            closeBtn.focus({ preventScroll: true });
+            function close() {
+                document.removeEventListener('keydown', onKey);
+                modal.classList.remove('open');
+                document.body.style.overflow = '';
+                setTimeout(function () { if (modal.parentNode) modal.parentNode.removeChild(modal); }, 300);
+                if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+            }
+            function onKey(e) { if (e.key === 'Escape') close(); }
+            closeBtn.addEventListener('click', close);
+            modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+            document.addEventListener('keydown', onKey);
+            if (typeof track === 'function') track('gf_location_film_play', {});
+        });
+    });
+
     /* ---------------- Amenities: auto slider ----------------
        2½ slides on desktop (1½ on tablet, 1 + a peek on phones). Autoplays from page load, loops back at the end,
        pauses while the pointer is over it or after a swipe/click. Each slide has an expand button (lightbox with prev/next). */

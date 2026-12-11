@@ -698,8 +698,9 @@
                     srcset="assets/images/intro-aerial-800.webp 800w, assets/images/intro-aerial-1440.webp 1440w"
                     sizes="100vw" width="1440" height="900" fetchpriority="high" decoding="async"
                     alt="Aerial view of NeoLiv Grand Forest: tree-lined plot avenues, the club and central greens below the forested hills (artist's impression)" />
-                <!-- Hero shows the render (image above). The drone film is switched off; to bring it back, uncomment:
-                <video id="heroVideo" muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/grand-forest-hero.mp4"></video> -->
+                <!-- Banner video is off: the 4-min location film is too heavy for the banner. If the client sends a short
+                     clip (10-15 s, under ~6 MB), save it in assets/video/ and uncomment this line with its file name:
+                <video id="heroVideo" muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/FILE-NAME.mp4"></video> -->
             </div>
             <div class="hero__shade"></div>
             <!-- Great Place To Work badge: top-left of the hero, under the logo; opens the certificate -->
@@ -947,6 +948,28 @@
                 </ol>
                 <p class="kh2__fine rv">Figures as per public sources. 4.4×: Liases Foras, 2021–25. 6–8%: indicative,
                     conditions apply. Past trends are not a guarantee of future returns. Representative image.</p>
+            </div>
+        </section>
+
+        <!-- ===================== Location film ===================== -->
+        <section id="location-film" class="sec lfilm" data-section="location-film">
+            <div class="wrap">
+                <div class="head">
+                    <p class="label rv">Location film</p>
+                    <h2 class="h2 rv">See the Location, <em>Before You Visit.</em></h2>
+                    <p class="lead rv">A short film on how NeoLiv Grand Forest connects to Khopoli, the Mumbai–Pune Expressway and everything around it.</p>
+                </div>
+                <div class="lfilm__frame rv">
+                    <!-- Unlisted YouTube video (https://youtu.be/j-BlaqY5nzQ); must stay Unlisted/Public with embedding allowed.
+                         Our own cover image shows first; the YouTube player loads only when the visitor clicks play (main.js). -->
+                    <button type="button" class="lfilm__cover" data-yt="j-BlaqY5nzQ" aria-label="Play the NeoLiv Grand Forest location film">
+                        <img src="assets/images/location-film-cover-1920.webp" srcset="assets/images/location-film-cover-960.webp 960w, assets/images/location-film-cover-1920.webp 1920w"
+                            sizes="(max-width: 1280px) 100vw, 1240px" width="1920" height="1080" loading="lazy" decoding="async"
+                            alt="Opening frame of the NeoLiv Grand Forest location film: a blue butterfly" />
+                        <span class="lfilm__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg></span>
+                        <span class="lfilm__tag" aria-hidden="true">Watch the location film</span>
+                    </button>
+                </div>
             </div>
         </section>
 
